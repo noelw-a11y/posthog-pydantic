@@ -3,6 +3,7 @@
 import asyncio
 import os
 from posthog.ai.openai import AsyncOpenAI
+from openai import AsyncOpenAI as OriginalAsyncOpenAI
 from posthog import Posthog
 from pydantic_ai import Agent
 from pydantic_ai.models.openrouter import OpenRouterModel
@@ -28,12 +29,19 @@ def create_openrouter_model(model_name='openai/gpt-4o-mini'):
     
     posthog = create_posthog_client()
     
+    
     # Initialize AsyncOpenAI client with PostHog tracking for OpenRouter
-    openai_client = AsyncOpenAI(
-        base_url="https://openrouter.ai/api/v1",
-        api_key=os.getenv('OPENROUTER_API_KEY'),
-        posthog_client=posthog
-    )
+    if not os.getenv('DISABLE_POSTHOG'):
+        openai_client = AsyncOpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.getenv('OPENROUTER_API_KEY'),
+            posthog_client=posthog
+        )
+    else:
+        openai_client = OriginalAsyncOpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.getenv('OPENROUTER_API_KEY')
+        )
     
     # Create OpenRouter provider with the PostHog-wrapped client
     provider = OpenRouterProvider(openai_client=openai_client)
