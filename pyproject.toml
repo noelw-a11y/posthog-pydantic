@@ -1,0 +1,8 @@
+[project]
+name = "posthog-error"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic-ai>=1.33.0",
+]

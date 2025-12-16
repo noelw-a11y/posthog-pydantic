@@ -1,0 +1,2 @@
+{"sessionId": "debug-session", "runId": "run1", "hypothesisId": "A", "location": "main.py:test_streaming:entry", "message": "Function entry", "data": {"has_api_key": false}, "timestamp": 1765920165671.1401}
+{"sessionId": "debug-session", "runId": "run1", "hypothesisId": "C", "location": "main.py:test_streaming_detailed:entry", "message": "Function entry", "data": {}, "timestamp": 1765920165677.4321}
