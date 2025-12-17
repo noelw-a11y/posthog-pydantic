@@ -2,7 +2,7 @@
 
 import asyncio
 import os
-from posthog.ai.openai import AsyncOpenAI
+from posthog_wrapper import AsyncOpenAI
 from openai import AsyncOpenAI as OriginalAsyncOpenAI
 from posthog import Posthog
 from pydantic_ai import Agent
